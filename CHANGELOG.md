@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] - 2026-11-26
+- New doc 06: ESP connection stalls (session drops with no Wi-Fi events in the router log, strong signal, one access point) and the router's self-restart on 22 Nov caught by its uptime sensor; next steps.
+- README: status, results, documents, lessons, roadmap.
+
 ## [1.0.1] - 2026-11-03
 - README expanded: status at a glance, why it matters for building controls, architecture, before/after, points with alarm bands, key decisions, results so far, how it was done, configuration files, lessons, skills, roadmap.
 

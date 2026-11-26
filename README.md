@@ -31,6 +31,7 @@
 | Roaming assistant tuned (−80 dBm on both bands) | ✅ Done |
 | Phones and tablets: private Wi-Fi address set to Fixed, duplicates removed | ⏳ To do |
 | **Channel-sharing trial:** baseline scan, one-week repeat, decision | ⏳ Baseline pending |
+| ESP connection stalls (Nov): router log shows no Wi-Fi events at the drop times; one unexplained router self-restart (22 Nov) | ⏳ Watching ([doc 06](docs/06-esp-connection-stalls-and-router-restart.md)) |
 
 ## Why this matters for building controls
 
@@ -103,6 +104,7 @@ Full decision record: [doc 01](docs/01-architecture-and-decision.md).
 ## Results so far
 
 - **Gateway case closed on the network side.** The RAMSES-II gateway stalled five times on the first day; during every stall the router showed it **connected at −62 to −64 dBm**, and it rejoined Wi-Fi by itself after access-point changes. Network ruled out; the fault was isolated to the gateway firmware's radio side and reported upstream.
+- **ESP connection stalls ruled off the Wi-Fi side (23-26 Nov).** ESPHome boards dropped their Home Assistant sessions for 1-2 s many times a day. The router log showed no Wi-Fi event at any drop, the worst board stayed at −29 dBm on one access point, and its own counters showed session drops with no link drops; the fix is being found on the device side ([doc 06](docs/06-esp-connection-stalls-and-router-restart.md)). The router also **restarted itself once** (22 Nov ~22:37), caught by its uptime sensor.
 - **First signal survey (14 devices):** most fixed devices between −21 and −60 dBm; three marginal (−66 to −70 dBm: a Nest smoke detector, a Ring camera, an ESP32 board); one weak (a streaming stick at −77 dBm on 5 GHz). These become the first candidates for moving or adding coverage.
 - **Before the change (one-spot scan):** channel 1 at 30-34% utilization across three access points; channel 6 at 9%; channel 11 at 29% (shared with neighbours); 5 GHz channel 36 at 8%. The trial compares against a full five-spot baseline.
 
@@ -137,6 +139,7 @@ Markdown cards use `content: |`: a folded scalar (`>-`) joins the table's lines 
 | [03 Channel-sharing trial](docs/03-channel-sharing-trial.md) | Method, thresholds, what to do if it fails, results |
 | [04 Home Assistant integration](docs/04-home-assistant-integration.md) | AsusRouter vs ASUSWRT, set-up choices, migration, tracker policy |
 | [05 Cards and alerts](docs/05-cards-and-alerts.md) | What each card and alert does |
+| [06 ESP connection stalls and a router restart](docs/06-esp-connection-stalls-and-router-restart.md) | Short session drops vs link drops, the router log check, the self-restart, next steps |
 
 ## Lessons
 
@@ -144,6 +147,7 @@ Markdown cards use `content: |`: a folded scalar (`>-`) joins the table's lines 
 - **Visibility has a price; name it and measure it.** Shared channels were the cost of seeing every client. The trial decides whether the price is acceptable.
 - **Check what each mode exposes before building on it.** An access point in AP mode reported zero clients to the integration; only the router-managed mode gives the data.
 - **Search before deleting.** Two small dependencies (a recorder exclusion and one dashboard card) would have broken silently when the old integration went.
+- **Separate link drops from session drops.** A device can stay associated at a strong signal while its application connection stalls.
 - **One change at a time, with a rollback record.** Each access point's settings were captured before it was converted.
 
 ## Skills demonstrated
@@ -163,6 +167,7 @@ Markdown cards use `content: |`: a folded scalar (`>-`) joins the table's lines 
 2. Fixed private Wi-Fi addresses on phones and tablets; add them to the signal card.
 3. Router health (CPU, memory, temperature, WAN) into the [head-end health](https://github.com/the-control-cabinet/head-end-health-monitoring) KPIs.
 4. Act on the marginal devices: move them, or add coverage where several cluster.
-5. Re-check ASUS firmware for per-node channel planning on this router; if it arrives, restore 1 / 6 / 11.
+5. If the router restarts itself again: firmware check and a remote syslog.
+6. Re-check ASUS firmware for per-node channel planning on this router; if it arrives, restore 1 / 6 / 11.
 
 No SSIDs, MAC addresses, IP addresses or passwords are published.
