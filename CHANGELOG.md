@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.2.1] - 2026-12-01 (batch 22)
+- Status: the ESP connection stalls row closed (the cause was Home Assistant and message rate, not the network); status moved from the title.
+
 ## [1.2.0] - 2026-12-01
 - Doc 06 update: the plant board's stalls were Home Assistant and message rate, not Wi-Fi; client binding to a node (tried, removed); reading locally administered MACs.
 

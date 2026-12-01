@@ -1,9 +1,8 @@
-# Home Network Monitoring: ASUS AiMesh + Home Assistant (Commissioned, Trial Running)
-
+# Home Network Monitoring: ASUS AiMesh + Home Assistant
 **The Wi-Fi network that the building controls depend on, monitored like plant. Four access points were converted to AiMesh nodes on Ethernet backhaul so the router can report every client's signal; Home Assistant now shows per-device RSSI, node health and alerts; and the one trade-off (every node sharing the router's channels) is being measured rather than assumed.**
 
 [![YouTube](https://img.shields.io/badge/YouTube-The%20Control%20Cabinet-red?logo=youtube)](https://www.youtube.com/channel/UC5Cupmz7vlfcodpCX7k8iuQ)
-[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet/the-control-cabinet)
+[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet)
 ![Domain](https://img.shields.io/badge/BMS-IT%2FOT%20network-blue)
 ![Status](https://img.shields.io/badge/Status-Trial%20running-yellow)
 
@@ -32,7 +31,7 @@
 | Roaming assistant tuned (−80 dBm on both bands) | ✅ Done |
 | Phones and tablets: private Wi-Fi address set to Fixed, duplicates removed | ⏳ To do |
 | **Channel-sharing trial:** baseline scan, one-week repeat, decision | ⏳ Baseline pending |
-| ESP connection stalls (Nov): router log shows no Wi-Fi events at the drop times; one unexplained router self-restart (22 Nov) | ⏳ Watching ([doc 06](docs/06-esp-connection-stalls-and-router-restart.md)) |
+| ESP connection stalls (Nov): router log showed no Wi-Fi events at the drop times; the cause was Home Assistant freezing plus one board's message rate, not the network | ✅ Closed 1 Dec ([doc 06](docs/06-esp-connection-stalls-and-router-restart.md#update-29-nov-1-dec-2026-the-stalls-werent-the-network)) · one unexplained router self-restart (22 Nov) still watched |
 
 ## Why this matters for building controls
 
