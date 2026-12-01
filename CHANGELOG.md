@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.2.0] - 2026-12-01
+- Doc 06 update: the plant board's stalls were Home Assistant and message rate, not Wi-Fi; client binding to a node (tried, removed); reading locally administered MACs.
+
 ## [1.1.0] - 2026-11-26
 - New doc 06: ESP connection stalls (session drops with no Wi-Fi events in the router log, strong signal, one access point) and the router's self-restart on 22 Nov caught by its uptime sensor; next steps.
 - README: status, results, documents, lessons, roadmap.

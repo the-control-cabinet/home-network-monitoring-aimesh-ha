@@ -20,3 +20,8 @@
 ## Lessons
 - **Separate link drops from session drops.** A board can stay associated at a strong signal while its application connection stalls; count the two separately before blaming the Wi-Fi.
 - **An uptime sensor is a cheap restart detector** when the device's own log doesn't survive a reboot.
+
+## Update (29 Nov-1 Dec 2026): the stalls weren't the network
+- **Plant board:** the session drops traced to Home Assistant freezing (an Android TV/ADB integration) and to the board sending ~7 messages a second. Disabling the integration and cutting the traffic took the drops down ~96 % ([plant doc 19](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/19-control-room-esp-api-drops.md#verdict-and-tidy-build-29-nov-1-dec-2026)). The Wi-Fi link never dropped. The lesson above held: count link drops and session drops separately.
+- **Binding a client to a node:** to move a mains smoke/CO alarm off the main router, it was bound to the nearest node from the router's client list. It showed a weak-signal warning and didn't move, so the binding was removed. The alarm's real problem was its setup, not the node ([security baseline doc 01](https://github.com/the-control-cabinet/smart-home-security-baseline/blob/main/docs/01-life-safety-alarm-paths.md)). **Lesson:** binding forces a node, not a better link. Check the device itself before steering it.
+- **Unknown clients:** a client with a *locally administered* MAC (second hex digit 2, 6, A or E) is almost always a phone, tablet or laptop using a private Wi-Fi address, not a new device. Identify it by when it appears and leaves, or by turning private addressing off on the household's devices one at a time.

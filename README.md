@@ -12,6 +12,7 @@
 > - **The fix:** AiMesh with Ethernet backhaul. The router now manages every access point and reports **every Wi-Fi client's signal, band and node**, read into Home Assistant by the AsusRouter integration.
 > - **What it gives:** a signal table for every Wi-Fi device (weakest first), a node health card, and alerts for a weak device or an offline access point.
 > - **First result:** it proved the gateway's dropouts were **not** Wi-Fi: the stick stayed connected at −62 to −64 dBm through every stall ([gateway case](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B6-gateway-reliability.md)).
+> - **Since (1 Dec 2026):** the plant board's stalls traced to Home Assistant and message rate, not Wi-Fi; node binding doesn't fix a device's own setup; how to read a randomised MAC ([doc 06](docs/06-esp-connection-stalls-and-router-restart.md#update-29-nov-1-dec-2026-the-stalls-werent-the-network)).
 > - **The trade-off:** on these models every node uses the router's channels. A baseline scan and a one-week repeat decide whether that costs anything.
 
 **Portfolio position:** Supervisory level · head-end and network health. Related: [head-end health](https://github.com/the-control-cabinet/head-end-health-monitoring) · [ESPHome fleet](https://github.com/the-control-cabinet/esphome-fleet-standards) · [BLE presence](https://github.com/the-control-cabinet/esp32-ble-presence-network) · [O&M pack (record M6)](https://github.com/the-control-cabinet/om-manual-handover-pack/blob/main/docs/03-records-and-reversals.md)
