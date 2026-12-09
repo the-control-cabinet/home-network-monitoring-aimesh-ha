@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.2.2] - 2026-12-09 (batch 34, repo review)
+- README: dated "Where it stands (9 Dec 2026)" line added.
+
 ## [1.2.1] - 2026-12-01 (batch 22)
 - Status: the ESP connection stalls row closed (the cause was Home Assistant and message rate, not the network); status moved from the title.
 
